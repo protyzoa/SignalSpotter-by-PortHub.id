@@ -1,0 +1,201 @@
+<UserControl x:Class="SignalSpotter.App.Views.RadarPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:l="clr-namespace:SignalSpotter.App.Localization"
+             xmlns:vm="clr-namespace:SignalSpotter.App.ViewModels"
+             xmlns:controls="clr-namespace:SignalSpotter.App.Controls"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=vm:MainViewModel}">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="340" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Scope -->
+        <Grid Grid.Column="0" Margin="0,0,12,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <controls:RadarView Grid.Row="0" Items="{Binding SignalsView}" SelectedItem="{Binding SelectedSignal}"
+                                HuntCommand="{Binding StartHuntCommand}" MaxMeters="{Binding RadarRange}" />
+
+            <!-- Zoom: the wheel and +/-/0 keys on the radar do the same -->
+            <Border Grid.Row="0" HorizontalAlignment="Right" VerticalAlignment="Top" CornerRadius="6" Padding="4"
+                    Background="{DynamicResource ControlFillColorDefaultBrush}">
+                <StackPanel Orientation="Horizontal">
+                    <ui:Button Command="{Binding ZoomOutCommand}" ToolTip="{l:Tr Radar_ZoomOut}" Padding="6" Appearance="Transparent">
+                        <ui:SymbolIcon Symbol="ZoomOut24" />
+                    </ui:Button>
+                    <TextBlock VerticalAlignment="Center" TextAlignment="Center" MinWidth="64" ToolTip="{l:Tr Radar_Range}">
+                        <Run Text="{Binding RadarRange, Mode=OneWay}" FontWeight="SemiBold" /><Run Text=" m" />
+                    </TextBlock>
+                    <ui:Button Command="{Binding ZoomInCommand}" ToolTip="{l:Tr Radar_ZoomIn}" Padding="6" Appearance="Transparent">
+                        <ui:SymbolIcon Symbol="ZoomIn24" />
+                    </ui:Button>
+                    <ui:Button Command="{Binding ResetZoomCommand}" ToolTip="{l:Tr Radar_ZoomReset}" Padding="6" Appearance="Transparent"
+                               Margin="2,0,0,0" Visibility="{Binding IsRadarZoomed, Converter={StaticResource BoolToVisibility}}">
+                        <ui:SymbolIcon Symbol="ArrowReset24" />
+                    </ui:Button>
+                </StackPanel>
+            </Border>
+            <TextBlock Grid.Row="1" Text="{l:Tr Radar_Hint}" Opacity="0.6" FontSize="12"
+                       TextWrapping="Wrap" TextAlignment="Center" Margin="0,6,0,0" />
+        </Grid>
+
+        <!-- Details + list -->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <ui:Card Grid.Row="0" Margin="0,0,0,10" Padding="16">
+                <Grid>
+                    <TextBlock Text="{l:Tr Radar_SelectHint}" Opacity="0.7" TextWrapping="Wrap"
+                               Visibility="{Binding SelectedSignal, Converter={StaticResource NullToVisibility}}" />
+
+                    <StackPanel DataContext="{Binding SelectedSignal}"
+                                Visibility="{Binding Converter={StaticResource NotNullToVisibility}}">
+                        <DockPanel>
+                            <ui:SymbolIcon DockPanel.Dock="Left" FontSize="22" Margin="0,0,10,0" VerticalAlignment="Top">
+                                <ui:SymbolIcon.Style>
+                                    <Style TargetType="ui:SymbolIcon">
+                                        <Setter Property="Symbol" Value="Wifi124" />
+                                        <Setter Property="Foreground" Value="{StaticResource WifiBrush}" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsBle}" Value="True">
+                                                <Setter Property="Symbol" Value="Bluetooth24" />
+                                                <Setter Property="Foreground" Value="{StaticResource BleBrush}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </ui:SymbolIcon.Style>
+                            </ui:SymbolIcon>
+                            <StackPanel>
+                                <TextBlock Text="{Binding DisplayName}" FontSize="18" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                <TextBlock Text="{Binding Address}" Opacity="0.7" FontFamily="Consolas" />
+                            </StackPanel>
+                        </DockPanel>
+
+                        <WrapPanel Margin="0,8,0,0">
+                            <Border Background="{StaticResource ConnectedBrush}" CornerRadius="4" Padding="6,1" Margin="0,0,6,0"
+                                    Visibility="{Binding IsConnected, Converter={StaticResource BoolToVisibility}}">
+                                <TextBlock Text="{l:Tr Signal_Connected}" Foreground="Black" FontSize="11" FontWeight="SemiBold" />
+                            </Border>
+                            <Border BorderBrush="{StaticResource WarningBrush}" BorderThickness="1" CornerRadius="4" Padding="6,0"
+                                    Visibility="{Binding IsRandomAddress, Converter={StaticResource BoolToVisibility}}">
+                                <TextBlock Text="{l:Tr Signal_RandomAddress}" Foreground="{StaticResource WarningBrush}" FontSize="11" />
+                            </Border>
+                            <Border BorderBrush="{StaticResource WarningBrush}" BorderThickness="1" CornerRadius="4" Padding="6,0"
+                                    Visibility="{Binding IsPrivateMac, Converter={StaticResource BoolToVisibility}}">
+                                <TextBlock Text="{l:Tr Signal_PrivateMac}" Foreground="{StaticResource WarningBrush}" FontSize="11" />
+                            </Border>
+                        </WrapPanel>
+
+                        <!-- Big readout -->
+                        <Grid Margin="0,14,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition />
+                                <ColumnDefinition />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="{l:Tr Detail_Signal}" Opacity="0.6" FontSize="12" />
+                                <TextBlock Text="{Binding RssiText}" FontSize="26" FontWeight="SemiBold" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Text="{l:Tr Detail_Distance}" Opacity="0.6" FontSize="12" />
+                                <TextBlock Text="{Binding DistanceText}" FontSize="26" FontWeight="SemiBold" />
+                            </StackPanel>
+                        </Grid>
+                        <ProgressBar Value="{Binding SignalLevel, Mode=OneWay}" Maximum="1" Height="6" Margin="0,0,0,12" />
+
+                        <ui:Button Appearance="Primary" HorizontalAlignment="Stretch" Margin="0,0,0,12" Padding="10,7"
+                                   Command="{Binding DataContext.StartHuntCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                   CommandParameter="{Binding}">
+                            <StackPanel Orientation="Horizontal">
+                                <ui:SymbolIcon Symbol="Target24" Margin="0,0,8,0" />
+                                <TextBlock Text="{l:Tr Hunt_Start}" />
+                            </StackPanel>
+                        </ui:Button>
+
+                        <Grid>
+                            <Grid.Resources>
+                                <Style TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+                                    <Setter Property="Margin" Value="0,2" />
+                                </Style>
+                            </Grid.Resources>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" SharedSizeGroup="k" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition />
+                                <RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition />
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Grid.Row="0" Text="{l:Tr Detail_Trend}" Opacity="0.6" Margin="0,2,16,2" />
+                            <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding TrendText}"
+                                       Foreground="{Binding TrendDirection, Converter={StaticResource TrendToBrush}}" />
+                            <TextBlock Grid.Row="1" Text="{l:Tr Detail_Smoothed}" Opacity="0.6" Margin="0,2,16,2" />
+                            <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding SmoothedText}" />
+                            <TextBlock Grid.Row="2" Text="{l:Tr Detail_Peak}" Opacity="0.6" Margin="0,2,16,2" />
+                            <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding PeakText}" />
+                            <TextBlock Grid.Row="3" Text="{l:Tr Col_Band}" Opacity="0.6" Margin="0,2,16,2" />
+                            <TextBlock Grid.Row="3" Grid.Column="1">
+                                <Run Text="{Binding BandText, Mode=OneWay}" /><Run Text="  ·  ch " /><Run Text="{Binding ChannelText, Mode=OneWay}" />
+                            </TextBlock>
+                            <TextBlock Grid.Row="4" Text="{l:Tr Detail_Phy}" Opacity="0.6" Margin="0,2,16,2"
+                                       Visibility="{Binding IsWifi, Converter={StaticResource BoolToVisibility}}" />
+                            <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding PhyText}"
+                                       Visibility="{Binding IsWifi, Converter={StaticResource BoolToVisibility}}" />
+                            <TextBlock Grid.Row="4" Text="{l:Tr Detail_TxPower}" Opacity="0.6" Margin="0,2,16,2"
+                                       Visibility="{Binding IsBle, Converter={StaticResource BoolToVisibility}}" />
+                            <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding TxPowerText}"
+                                       Visibility="{Binding IsBle, Converter={StaticResource BoolToVisibility}}" />
+                            <TextBlock Grid.Row="5" Text="{l:Tr Col_Vendor}" Opacity="0.6" Margin="0,2,16,2" />
+                            <TextBlock Grid.Row="5" Grid.Column="1" Text="{Binding Vendor}" TextWrapping="Wrap" />
+                            <TextBlock Grid.Row="6" Text="{l:Tr Detail_Samples}" Opacity="0.6" Margin="0,2,16,2" />
+                            <TextBlock Grid.Row="6" Grid.Column="1" Text="{Binding SamplesText}" />
+                            <TextBlock Grid.Row="7" Text="{l:Tr Col_LastSeen}" Opacity="0.6" Margin="0,2,16,2" />
+                            <TextBlock Grid.Row="7" Grid.Column="1" Text="{Binding LastSeenText}" />
+                        </Grid>
+                    </StackPanel>
+                </Grid>
+            </ui:Card>
+
+            <!-- Compact list, strongest first -->
+            <ListBox Grid.Row="1" ItemsSource="{Binding SignalsView}" SelectedItem="{Binding SelectedSignal}"
+                     VirtualizingPanel.IsVirtualizing="True" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                <ListBox.InputBindings>
+                    <MouseBinding Gesture="LeftDoubleClick" Command="{Binding StartHuntCommand}" CommandParameter="{Binding SelectedSignal}" />
+                </ListBox.InputBindings>
+                <ListBox.ItemTemplate>
+                    <DataTemplate DataType="{x:Type vm:SignalItemViewModel}">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Right" Text="{Binding RssiText}" Opacity="0.85" Margin="8,0,0,0" FontFamily="Consolas" />
+                            <TextBlock DockPanel.Dock="Right" Text="{Binding DistanceText}" Opacity="0.6" Margin="8,0,0,0" />
+                            <Ellipse Width="8" Height="8" Margin="0,0,8,0" DockPanel.Dock="Left">
+                                <Ellipse.Style>
+                                    <Style TargetType="Ellipse">
+                                        <Setter Property="Fill" Value="{StaticResource WifiBrush}" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsBle}" Value="True">
+                                                <Setter Property="Fill" Value="{StaticResource BleBrush}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Ellipse.Style>
+                            </Ellipse>
+                            <TextBlock Text="{Binding DisplayName}" TextTrimming="CharacterEllipsis" />
+                        </DockPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Grid>
+    </Grid>
+</UserControl>

@@ -1,0 +1,153 @@
+<UserControl x:Class="SignalSpotter.App.Views.SettingsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:l="clr-namespace:SignalSpotter.App.Localization"
+             xmlns:vm="clr-namespace:SignalSpotter.App.ViewModels"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=vm:MainViewModel}">
+    <UserControl.Resources>
+        <!-- A labelled slider row with its current value. Tag = format string. -->
+        <Style x:Key="ValueText" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+            <Setter Property="Width" Value="64" />
+            <Setter Property="TextAlignment" Value="Right" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="FontFamily" Value="Consolas" />
+        </Style>
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel MaxWidth="820" HorizontalAlignment="Left" Margin="0,0,12,12">
+            <TextBlock Text="{l:Tr Nav_Settings}" FontSize="26" FontWeight="SemiBold" Margin="0,0,0,14" />
+
+            <ui:CardControl Margin="0,0,0,6">
+                <ui:CardControl.Icon>
+                    <ui:SymbolIcon Symbol="LocalLanguage24" />
+                </ui:CardControl.Icon>
+                <ui:CardControl.Header>
+                    <StackPanel>
+                        <TextBlock Text="{l:Tr Settings_Language}" FontWeight="SemiBold" />
+                        <TextBlock Text="{l:Tr Settings_LanguageDesc}" Opacity="0.7" FontSize="12" />
+                    </StackPanel>
+                </ui:CardControl.Header>
+                <ComboBox ItemsSource="{Binding Languages}" SelectedItem="{Binding SelectedLanguage}"
+                          DisplayMemberPath="DisplayName" MinWidth="200" />
+            </ui:CardControl>
+
+            <ui:CardControl Margin="0,0,0,0">
+                <ui:CardControl.Icon>
+                    <ui:SymbolIcon Symbol="DarkTheme24" />
+                </ui:CardControl.Icon>
+                <ui:CardControl.Header>
+                    <StackPanel>
+                        <TextBlock Text="{l:Tr Settings_Theme}" FontWeight="SemiBold" />
+                        <TextBlock Text="{l:Tr Settings_ThemeDesc}" Opacity="0.7" FontSize="12" />
+                    </StackPanel>
+                </ui:CardControl.Header>
+                <ComboBox ItemsSource="{Binding Themes}" SelectedItem="{Binding SelectedTheme}"
+                          DisplayMemberPath="Name" MinWidth="200" />
+            </ui:CardControl>
+
+            <!-- Detector sound (Hunt mode) -->
+            <ui:Card Margin="0,6,0,18" Padding="16,14">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <ui:SymbolIcon Symbol="Speaker224" FontSize="24" Margin="0,2,16,0" VerticalAlignment="Top" />
+                    <StackPanel Grid.Column="1" Margin="0,0,12,0">
+                        <TextBlock Text="{l:Tr Settings_Sound}" FontWeight="SemiBold" />
+                        <TextBlock Text="{l:Tr Settings_SoundDesc}" Opacity="0.7" FontSize="12" TextWrapping="Wrap" />
+                        <TextBlock Margin="0,8,0,0" TextTrimming="CharacterEllipsis">
+                            <Run Text="{l:Tr Sound_Current}" /><Run Text=": " /><Run Text="{Binding BeepSoundName, Mode=OneWay}" FontWeight="SemiBold" />
+                        </TextBlock>
+                        <TextBlock Text="{l:Tr Sound_CustomNote}" Opacity="0.7" FontSize="12" TextWrapping="Wrap" Margin="0,2,0,0"
+                                   Visibility="{Binding HasCustomBeep, Converter={StaticResource BoolToVisibility}}" />
+                        <TextBlock Text="{Binding BeepError}" Foreground="{StaticResource WarningBrush}" TextWrapping="Wrap" Margin="0,6,0,0"
+                                   Visibility="{Binding HasBeepError, Converter={StaticResource BoolToVisibility}}" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                        <ui:Button Command="{Binding ChooseBeepFileCommand}" Padding="10,6" Margin="0,0,6,0">
+                            <StackPanel Orientation="Horizontal">
+                                <ui:SymbolIcon Symbol="FolderOpen24" Margin="0,0,6,0" />
+                                <TextBlock Text="{l:Tr Sound_Choose}" />
+                            </StackPanel>
+                        </ui:Button>
+                        <ui:Button Command="{Binding TestBeepCommand}" Padding="10,6" Margin="0,0,6,0">
+                            <StackPanel Orientation="Horizontal">
+                                <ui:SymbolIcon Symbol="Play24" Margin="0,0,6,0" />
+                                <TextBlock Text="{l:Tr Sound_Test}" />
+                            </StackPanel>
+                        </ui:Button>
+                        <ui:Button Command="{Binding ResetBeepCommand}" Padding="10,6" Content="{l:Tr Sound_Reset}"
+                                   Visibility="{Binding HasCustomBeep, Converter={StaticResource BoolToVisibility}}" />
+                    </StackPanel>
+                </Grid>
+            </ui:Card>
+
+            <!-- Distance model -->
+            <DockPanel Margin="0,0,0,4">
+                <ui:Button DockPanel.Dock="Right" Content="{l:Tr Settings_Reset}" Command="{Binding ResetDistanceCommand}" />
+                <TextBlock Text="{l:Tr Settings_Distance}" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center" />
+            </DockPanel>
+            <TextBlock Text="{l:Tr Settings_DistanceDesc}" Opacity="0.7" TextWrapping="Wrap" Margin="0,0,0,10" />
+
+            <ui:Card Padding="16" Margin="0,0,0,18">
+                <StackPanel>
+                    <StackPanel.Resources>
+                        <Style TargetType="Slider" BasedOn="{StaticResource {x:Type Slider}}">
+                            <Setter Property="IsSnapToTickEnabled" Value="True" />
+                            <Setter Property="VerticalAlignment" Value="Center" />
+                        </Style>
+                    </StackPanel.Resources>
+
+                    <TextBlock Text="{l:Tr Settings_Exponent}" FontWeight="SemiBold" />
+                    <TextBlock Text="{l:Tr Settings_ExponentDesc}" Opacity="0.7" FontSize="12" />
+                    <DockPanel Margin="0,4,0,14">
+                        <TextBlock DockPanel.Dock="Right" Style="{StaticResource ValueText}" Text="{Binding PathLossExponent, StringFormat={}{0:0.0}}" />
+                        <Slider Minimum="1.5" Maximum="5" TickFrequency="0.1" Value="{Binding PathLossExponent}" />
+                    </DockPanel>
+
+                    <TextBlock Text="{l:Tr Settings_P1m24}" FontWeight="SemiBold" />
+                    <DockPanel Margin="0,4,0,14">
+                        <TextBlock DockPanel.Dock="Right" Style="{StaticResource ValueText}" Text="{Binding WifiP1m24, StringFormat={}{0:0} dBm}" />
+                        <Slider Minimum="-80" Maximum="-20" TickFrequency="1" Value="{Binding WifiP1m24}" />
+                    </DockPanel>
+
+                    <TextBlock Text="{l:Tr Settings_P1m5}" FontWeight="SemiBold" />
+                    <DockPanel Margin="0,4,0,14">
+                        <TextBlock DockPanel.Dock="Right" Style="{StaticResource ValueText}" Text="{Binding WifiP1m5, StringFormat={}{0:0} dBm}" />
+                        <Slider Minimum="-80" Maximum="-20" TickFrequency="1" Value="{Binding WifiP1m5}" />
+                    </DockPanel>
+
+                    <TextBlock Text="{l:Tr Settings_P1m6}" FontWeight="SemiBold" />
+                    <DockPanel Margin="0,4,0,14">
+                        <TextBlock DockPanel.Dock="Right" Style="{StaticResource ValueText}" Text="{Binding WifiP1m6, StringFormat={}{0:0} dBm}" />
+                        <Slider Minimum="-80" Maximum="-20" TickFrequency="1" Value="{Binding WifiP1m6}" />
+                    </DockPanel>
+
+                    <TextBlock Text="{l:Tr Settings_P1mBle}" FontWeight="SemiBold" />
+                    <TextBlock Text="{l:Tr Settings_P1mBleDesc}" Opacity="0.7" FontSize="12" />
+                    <DockPanel Margin="0,4,0,14">
+                        <TextBlock DockPanel.Dock="Right" Style="{StaticResource ValueText}" Text="{Binding BleP1m, StringFormat={}{0:0} dBm}" />
+                        <Slider Minimum="-90" Maximum="-30" TickFrequency="1" Value="{Binding BleP1m}" />
+                    </DockPanel>
+
+                    <TextBlock Text="{l:Tr Settings_Smoothing}" FontWeight="SemiBold" />
+                    <TextBlock Text="{l:Tr Settings_SmoothingDesc}" Opacity="0.7" FontSize="12" />
+                    <DockPanel Margin="0,4,0,0">
+                        <TextBlock DockPanel.Dock="Right" Style="{StaticResource ValueText}" Text="{Binding SmoothingAlpha, StringFormat={}{0:0.00}}" />
+                        <Slider Minimum="0.05" Maximum="1" TickFrequency="0.05" Value="{Binding SmoothingAlpha}" />
+                    </DockPanel>
+                </StackPanel>
+            </ui:Card>
+
+            <TextBlock Text="{l:Tr Settings_About}" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,4" />
+            <TextBlock Text="{Binding AboutText}" Opacity="0.7" />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

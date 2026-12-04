@@ -1,0 +1,223 @@
+<UserControl x:Class="SignalSpotter.App.Views.HuntPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:l="clr-namespace:SignalSpotter.App.Localization"
+             xmlns:vm="clr-namespace:SignalSpotter.App.ViewModels"
+             xmlns:controls="clr-namespace:SignalSpotter.App.Controls"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=vm:MainViewModel}">
+    <Grid>
+        <!-- Nothing selected (or the target is temporarily gone) -->
+        <ui:Card HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="520" Padding="28"
+                 Visibility="{Binding HasHuntTarget, Converter={StaticResource InverseBoolToVisibility}}">
+            <StackPanel>
+                <ui:SymbolIcon Symbol="Target24" FontSize="48" HorizontalAlignment="Center" Margin="0,0,0,12"
+                               Foreground="{StaticResource WifiBrush}" />
+                <TextBlock Text="{l:Tr Hunt_Empty}" TextWrapping="Wrap" TextAlignment="Center" FontSize="15"
+                           Visibility="{Binding HuntLost, Converter={StaticResource InverseBoolToVisibility}}" />
+                <TextBlock Text="{l:Tr Hunt_Lost}" TextWrapping="Wrap" TextAlignment="Center" FontSize="15"
+                           Foreground="{StaticResource WarningBrush}"
+                           Visibility="{Binding HuntLost, Converter={StaticResource BoolToVisibility}}" />
+            </StackPanel>
+        </ui:Card>
+
+        <Grid Visibility="{Binding HasHuntTarget, Converter={StaticResource BoolToVisibility}}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" MinHeight="260" />
+                <RowDefinition Height="170" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!-- Header -->
+            <DockPanel Grid.Row="0" Margin="0,0,0,8">
+                <Border DockPanel.Dock="Right" CornerRadius="12" Padding="10,4" VerticalAlignment="Center" BorderThickness="1">
+                    <Border.Style>
+                        <Style TargetType="Border">
+                            <Setter Property="BorderBrush" Value="{DynamicResource ControlStrokeColorDefaultBrush}" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding HuntFastRate}" Value="True">
+                                    <Setter Property="BorderBrush" Value="{StaticResource ConnectedBrush}" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                    <TextBlock Text="{Binding HuntRateText}" FontSize="12">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Opacity" Value="0.75" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding HuntFastRate}" Value="True">
+                                        <Setter Property="Foreground" Value="{StaticResource ConnectedBrush}" />
+                                        <Setter Property="Opacity" Value="1" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </Border>
+                <ui:SymbolIcon DockPanel.Dock="Left" FontSize="28" Margin="0,0,12,0" VerticalAlignment="Center">
+                    <ui:SymbolIcon.Style>
+                        <Style TargetType="ui:SymbolIcon">
+                            <Setter Property="Symbol" Value="Wifi124" />
+                            <Setter Property="Foreground" Value="{StaticResource WifiBrush}" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding SelectedSignal.IsBle}" Value="True">
+                                    <Setter Property="Symbol" Value="Bluetooth24" />
+                                    <Setter Property="Foreground" Value="{StaticResource BleBrush}" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </ui:SymbolIcon.Style>
+                </ui:SymbolIcon>
+                <StackPanel>
+                    <TextBlock Text="{Binding SelectedSignal.DisplayName}" FontSize="22" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Text="{Binding HuntSubText}" Opacity="0.7" FontFamily="Consolas" TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+            </DockPanel>
+
+            <!-- Gauge + side panel -->
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="360" />
+                </Grid.ColumnDefinitions>
+
+                <controls:HuntGauge Grid.Column="0" Margin="0,0,12,0"
+                                    Proximity="{Binding Proximity}"
+                                    ValueText="{Binding SelectedSignal.Rssi}"
+                                    DistanceText="{Binding SelectedSignal.DistanceText}"
+                                    FarLabel="{l:Tr Hunt_Far}" NearLabel="{l:Tr Hunt_Near}" />
+
+                <ui:Card Grid.Column="1" Padding="18" VerticalAlignment="Stretch">
+                    <StackPanel>
+                        <TextBlock Text="{Binding HeatText}" FontSize="30" FontWeight="Bold"
+                                   Foreground="{Binding Heat, Converter={StaticResource HeatToBrush}}" />
+
+                        <DockPanel Margin="0,10,0,14">
+                            <TextBlock DockPanel.Dock="Left" Text="{Binding HuntTrendArrow}" FontSize="28" Margin="0,0,12,0"
+                                       VerticalAlignment="Center"
+                                       Foreground="{Binding HuntTrendDirection, Converter={StaticResource TrendToBrush}}" />
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="{Binding HuntTrendText}" FontSize="18" FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding HuntSlopeText}" Opacity="0.65" />
+                            </StackPanel>
+                        </DockPanel>
+
+                        <Grid Margin="0,0,0,14">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition />
+                                <RowDefinition />
+                            </Grid.RowDefinitions>
+                            <TextBlock Text="{l:Tr Hunt_Peak}" Opacity="0.6" Margin="0,2,16,2" />
+                            <TextBlock Grid.Column="1" Text="{Binding HuntPeakText}" FontWeight="SemiBold" Margin="0,2" />
+                            <TextBlock Grid.Row="1" Text="{l:Tr Hunt_ModelLabel}" Opacity="0.6" Margin="0,2,16,2" />
+                            <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding HuntModelText}" FontWeight="SemiBold" Margin="0,2"
+                                       TextWrapping="Wrap" />
+                        </Grid>
+
+                        <WrapPanel>
+                            <WrapPanel.Resources>
+                                <Style TargetType="ui:Button" BasedOn="{StaticResource {x:Type ui:Button}}">
+                                    <Setter Property="Margin" Value="0,0,6,6" />
+                                    <Setter Property="Padding" Value="10,6" />
+                                </Style>
+                            </WrapPanel.Resources>
+                            <ui:Button Command="{Binding ToggleSoundCommand}">
+                                <StackPanel Orientation="Horizontal">
+                                    <ui:SymbolIcon Margin="0,0,6,0">
+                                        <ui:SymbolIcon.Style>
+                                            <Style TargetType="ui:SymbolIcon">
+                                                <Setter Property="Symbol" Value="SpeakerMute24" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsSoundOn}" Value="True">
+                                                        <Setter Property="Symbol" Value="Speaker224" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </ui:SymbolIcon.Style>
+                                    </ui:SymbolIcon>
+                                    <TextBlock Text="{Binding SoundLabel}" />
+                                </StackPanel>
+                            </ui:Button>
+                            <ui:Button Command="{Binding CalibrateCommand}" ToolTip="{l:Tr Hunt_CalibrateTip}">
+                                <StackPanel Orientation="Horizontal">
+                                    <ui:SymbolIcon Symbol="Ruler24" Margin="0,0,6,0" />
+                                    <TextBlock Text="{l:Tr Hunt_Calibrate}" />
+                                </StackPanel>
+                            </ui:Button>
+                            <ui:Button Command="{Binding ResetCalibrationCommand}" Content="{l:Tr Hunt_CalibrateReset}"
+                                       Visibility="{Binding SelectedSignal.IsCalibrated, Converter={StaticResource BoolToVisibility}}" />
+                            <ui:Button Command="{Binding ResetPeakCommand}" Content="{l:Tr Hunt_ResetPeak}" />
+                            <ui:Button Command="{Binding ScanNowCommand}"
+                                       Visibility="{Binding SelectedSignal.IsWifi, Converter={StaticResource BoolToVisibility}}">
+                                <StackPanel Orientation="Horizontal">
+                                    <ui:SymbolIcon Symbol="ArrowSync24" Margin="0,0,6,0" />
+                                    <TextBlock Text="{l:Tr Hunt_ScanNow}" />
+                                </StackPanel>
+                            </ui:Button>
+                            <ui:Button Command="{Binding TogglePauseCommand}">
+                                <StackPanel Orientation="Horizontal">
+                                    <ui:SymbolIcon Margin="0,0,6,0">
+                                        <ui:SymbolIcon.Style>
+                                            <Style TargetType="ui:SymbolIcon">
+                                                <Setter Property="Symbol" Value="Pause24" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsPaused}" Value="True">
+                                                        <Setter Property="Symbol" Value="Play24" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </ui:SymbolIcon.Style>
+                                    </ui:SymbolIcon>
+                                    <TextBlock Text="{Binding PauseLabel}" />
+                                </StackPanel>
+                            </ui:Button>
+                        </WrapPanel>
+                    </StackPanel>
+                </ui:Card>
+            </Grid>
+
+            <!-- 90 s chart -->
+            <ui:Card Grid.Row="2" Margin="0,10,0,0" Padding="10" VerticalAlignment="Stretch" VerticalContentAlignment="Stretch">
+                <controls:SignalChart History="{Binding SelectedSignal.History}" Caption="{l:Tr Hunt_ChartCaption}"
+                                      LineBrush="{StaticResource ConnectedBrush}" />
+            </ui:Card>
+
+            <!-- Tips -->
+            <StackPanel Grid.Row="3" Margin="4,10,0,0">
+                <StackPanel.Resources>
+                    <Style TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+                        <Setter Property="TextWrapping" Value="Wrap" />
+                        <Setter Property="Opacity" Value="0.7" />
+                        <Setter Property="Margin" Value="0,1" />
+                        <Setter Property="FontSize" Value="12" />
+                    </Style>
+                </StackPanel.Resources>
+                <BulletDecorator>
+                    <BulletDecorator.Bullet><TextBlock Text="•  " /></BulletDecorator.Bullet>
+                    <TextBlock Text="{l:Tr Hunt_Tip1}" />
+                </BulletDecorator>
+                <BulletDecorator>
+                    <BulletDecorator.Bullet><TextBlock Text="•  " /></BulletDecorator.Bullet>
+                    <TextBlock Text="{l:Tr Hunt_Tip2}" />
+                </BulletDecorator>
+                <BulletDecorator Visibility="{Binding ShowConnectTip, Converter={StaticResource BoolToVisibility}}">
+                    <BulletDecorator.Bullet><TextBlock Text="•  " /></BulletDecorator.Bullet>
+                    <TextBlock Text="{l:Tr Hunt_TipConnect}" />
+                </BulletDecorator>
+                <BulletDecorator Visibility="{Binding SelectedSignal.IsBle, Converter={StaticResource BoolToVisibility}}">
+                    <BulletDecorator.Bullet><TextBlock Text="•  " /></BulletDecorator.Bullet>
+                    <TextBlock Text="{l:Tr Hunt_TipBle}" />
+                </BulletDecorator>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</UserControl>

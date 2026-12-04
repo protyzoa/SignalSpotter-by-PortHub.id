@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Platform-independent logic: signal model, smoothing, distance, radar math. Fully unit-tested. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="SignalSpotter.Core.Tests" />
+    <!-- IEEE MAC vendor registry, regenerate with tools/build_oui.py -->
+    <EmbeddedResource Include="Data\oui.tsv.gz" LogicalName="SignalSpotter.Core.Data.oui.tsv.gz" />
+  </ItemGroup>
+
+</Project>

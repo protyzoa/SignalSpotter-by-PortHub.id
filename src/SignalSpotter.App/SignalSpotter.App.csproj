@@ -1,0 +1,25 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>SignalSpotter</AssemblyName>
+    <RootNamespace>SignalSpotter.App</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- Only ship the languages we translate (keeps satellite folders of dependencies out). -->
+    <SatelliteResourceLanguages>en;id</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="WPF-UI" Version="4.3.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SignalSpotter.Core\SignalSpotter.Core.csproj" />
+    <ProjectReference Include="..\SignalSpotter.Scanning\SignalSpotter.Scanning.csproj" />
+  </ItemGroup>
+
+</Project>

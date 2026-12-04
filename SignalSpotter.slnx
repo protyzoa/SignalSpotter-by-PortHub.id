@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SignalSpotter.App/SignalSpotter.App.csproj" />
+    <Project Path="src/SignalSpotter.Core/SignalSpotter.Core.csproj" />
+    <Project Path="src/SignalSpotter.Scanning/SignalSpotter.Scanning.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SignalSpotter.Core.Tests/SignalSpotter.Core.Tests.csproj" />
+  </Folder>
+</Solution>

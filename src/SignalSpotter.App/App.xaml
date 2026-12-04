@@ -1,0 +1,29 @@
+﻿<Application x:Class="SignalSpotter.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:conv="clr-namespace:SignalSpotter.App.Converters"
+             ShutdownMode="OnMainWindowClose">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ui:ThemesDictionary Theme="Dark" />
+                <ui:ControlsDictionary />
+            </ResourceDictionary.MergedDictionaries>
+
+            <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+            <conv:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibility" />
+            <conv:NullToVisibilityConverter x:Key="NullToVisibility" />
+            <conv:NotNullToVisibilityConverter x:Key="NotNullToVisibility" />
+            <conv:IndexToVisibilityConverter x:Key="IndexToVisibility" />
+            <conv:IndexNotToVisibilityConverter x:Key="IndexNotToVisibility" />
+            <conv:TrendToBrushConverter x:Key="TrendToBrush" />
+            <conv:HeatToBrushConverter x:Key="HeatToBrush" />
+
+            <SolidColorBrush x:Key="WifiBrush" Color="#3DD9F5" />
+            <SolidColorBrush x:Key="BleBrush" Color="#B38CFF" />
+            <SolidColorBrush x:Key="ConnectedBrush" Color="#5CF28A" />
+            <SolidColorBrush x:Key="WarningBrush" Color="#F5B83D" />
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

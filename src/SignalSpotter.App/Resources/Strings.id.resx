@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- UI strings. Strings.resx = English (default), Strings.id.resx = Indonesian: keep both files in sync. -->
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="App_Tagline" xml:space="preserve"><value>Radar WiFi &amp; Bluetooth</value></data>
+  <data name="Nav_Radar" xml:space="preserve"><value>Radar</value></data>
+  <data name="Nav_Signals" xml:space="preserve"><value>Sinyal</value></data>
+  <data name="Nav_Settings" xml:space="preserve"><value>Pengaturan</value></data>
+  <data name="Kind_Wifi" xml:space="preserve"><value>WiFi</value></data>
+  <data name="Kind_Ble" xml:space="preserve"><value>Bluetooth</value></data>
+  <data name="Search_Placeholder" xml:space="preserve"><value>Cari nama, alamat, atau vendor…</value></data>
+  <data name="Action_Pause" xml:space="preserve"><value>Jeda</value></data>
+  <data name="Action_Resume" xml:space="preserve"><value>Lanjutkan</value></data>
+  <data name="Action_Clear" xml:space="preserve"><value>Bersihkan</value></data>
+  <data name="Col_Type" xml:space="preserve"><value>Jenis</value></data>
+  <data name="Col_Name" xml:space="preserve"><value>Nama</value></data>
+  <data name="Col_Address" xml:space="preserve"><value>Alamat</value></data>
+  <data name="Col_Signal" xml:space="preserve"><value>Sinyal</value></data>
+  <data name="Col_Distance" xml:space="preserve"><value>Jarak</value></data>
+  <data name="Col_Band" xml:space="preserve"><value>Band</value></data>
+  <data name="Col_Channel" xml:space="preserve"><value>Kanal</value></data>
+  <data name="Col_Vendor" xml:space="preserve"><value>Vendor</value></data>
+  <data name="Col_LastSeen" xml:space="preserve"><value>Terakhir terlihat</value></data>
+  <data name="Signal_Hidden" xml:space="preserve"><value>(jaringan tersembunyi)</value></data>
+  <data name="Signal_NoName" xml:space="preserve"><value>(tanpa nama)</value></data>
+  <data name="Signal_Connected" xml:space="preserve"><value>Tersambung</value></data>
+  <data name="Signal_RandomAddress" xml:space="preserve"><value>Alamat acak (berganti-ganti)</value></data>
+  <data name="Signal_PrivateMac" xml:space="preserve"><value>MAC privat / virtual: vendor tidak diketahui</value></data>
+  <data name="Vendor_Private" xml:space="preserve"><value>MAC privat</value></data>
+  <data name="Radar_ZoomIn" xml:space="preserve"><value>Perbesar (scroll ke atas, +)</value></data>
+  <data name="Radar_ZoomOut" xml:space="preserve"><value>Perkecil (scroll ke bawah, −)</value></data>
+  <data name="Radar_ZoomReset" xml:space="preserve"><value>Kembalikan zoom ke 60 m (0)</value></data>
+  <data name="Radar_Range" xml:space="preserve"><value>Jangkauan</value></data>
+  <data name="Age_Seconds" xml:space="preserve"><value>{0} dtk lalu</value></data>
+  <data name="Age_Now" xml:space="preserve"><value>baru saja</value></data>
+  <data name="Radar_Hint" xml:space="preserve"><value>Jarak dari pusat ≈ perkiraan jarak. Arah tidak diukur: sudut hanya untuk memisahkan titik. Scroll untuk zoom.</value></data>
+  <data name="Radar_SelectHint" xml:space="preserve"><value>Klik titik atau baris untuk melihat detailnya.</value></data>
+  <data name="Detail_Signal" xml:space="preserve"><value>Sinyal</value></data>
+  <data name="Detail_Smoothed" xml:space="preserve"><value>Dihaluskan</value></data>
+  <data name="Detail_Peak" xml:space="preserve"><value>Puncak</value></data>
+  <data name="Detail_Distance" xml:space="preserve"><value>Perkiraan jarak</value></data>
+  <data name="Detail_Trend" xml:space="preserve"><value>Tren</value></data>
+  <data name="Detail_Samples" xml:space="preserve"><value>Sampel</value></data>
+  <data name="Detail_TxPower" xml:space="preserve"><value>Daya pancar</value></data>
+  <data name="Detail_Phy" xml:space="preserve"><value>Standar</value></data>
+  <data name="Trend_Closer" xml:space="preserve"><value>Mendekat</value></data>
+  <data name="Trend_Further" xml:space="preserve"><value>Menjauh</value></data>
+  <data name="Trend_Steady" xml:space="preserve"><value>Stabil</value></data>
+  <data name="Status_Starting" xml:space="preserve"><value>Memulai…</value></data>
+  <data name="Status_Unavailable" xml:space="preserve"><value>Tidak ada adaptor</value></data>
+  <data name="Status_RadioOff" xml:space="preserve"><value>Radio mati</value></data>
+  <data name="Status_AccessDenied" xml:space="preserve"><value>Akses diblokir</value></data>
+  <data name="Status_Error" xml:space="preserve"><value>Galat: {0}</value></data>
+  <data name="Status_Paused" xml:space="preserve"><value>Dijeda</value></data>
+  <data name="Status_Counts" xml:space="preserve"><value>{0} WiFi · {1} Bluetooth</value></data>
+  <data name="Banner_Location" xml:space="preserve"><value>Windows memblokir pemindaian WiFi sampai aplikasi desktop diizinkan memakai lokasi.</value></data>
+  <data name="Banner_LocationButton" xml:space="preserve"><value>Buka pengaturan Lokasi</value></data>
+  <data name="Banner_BluetoothOff" xml:space="preserve"><value>Bluetooth mati. Nyalakan untuk memindai perangkat Bluetooth.</value></data>
+  <data name="Banner_BluetoothButton" xml:space="preserve"><value>Buka pengaturan Bluetooth</value></data>
+  <data name="Settings_Language" xml:space="preserve"><value>Bahasa</value></data>
+  <data name="Settings_LanguageDesc" xml:space="preserve"><value>Bahasa antarmuka</value></data>
+  <data name="Settings_Theme" xml:space="preserve"><value>Tema</value></data>
+  <data name="Settings_ThemeDesc" xml:space="preserve"><value>Skema warna aplikasi</value></data>
+  <data name="Theme_System" xml:space="preserve"><value>Ikuti Windows</value></data>
+  <data name="Theme_Dark" xml:space="preserve"><value>Gelap</value></data>
+  <data name="Theme_Light" xml:space="preserve"><value>Terang</value></data>
+  <data name="Settings_Distance" xml:space="preserve"><value>Model jarak</value></data>
+  <data name="Settings_DistanceDesc" xml:space="preserve"><value>Log-distance path loss: d = 10^((P1m − RSSI) / (10·n)). Anggap jarak sebagai indikasi, bukan ukuran pasti.</value></data>
+  <data name="Settings_Exponent" xml:space="preserve"><value>Eksponen path loss (n)</value></data>
+  <data name="Settings_ExponentDesc" xml:space="preserve"><value>2 = ruang terbuka, 3 = kantor bersekat, 4 = banyak tembok beton</value></data>
+  <data name="Settings_P1m24" xml:space="preserve"><value>RSSI pada 1 m · WiFi 2.4 GHz</value></data>
+  <data name="Settings_P1m5" xml:space="preserve"><value>RSSI pada 1 m · WiFi 5 GHz</value></data>
+  <data name="Settings_P1m6" xml:space="preserve"><value>RSSI pada 1 m · WiFi 6 GHz</value></data>
+  <data name="Settings_P1mBle" xml:space="preserve"><value>RSSI pada 1 m · Bluetooth</value></data>
+  <data name="Settings_P1mBleDesc" xml:space="preserve"><value>Dipakai jika perangkat tidak menyiarkan daya pancarnya</value></data>
+  <data name="Settings_Smoothing" xml:space="preserve"><value>Penghalusan</value></data>
+  <data name="Settings_SmoothingDesc" xml:space="preserve"><value>Bobot tiap sampel baru: lebih tinggi lebih responsif, lebih rendah lebih stabil</value></data>
+  <data name="Settings_Reset" xml:space="preserve"><value>Kembalikan ke bawaan</value></data>
+  <data name="Settings_About" xml:space="preserve"><value>Tentang</value></data>
+  <data name="About_Text" xml:space="preserve"><value>SignalSpotter {0} · oleh PortHub.id</value></data>
+  <data name="Action_Cancel" xml:space="preserve"><value>Batal</value></data>
+  <data name="Nav_Hunt" xml:space="preserve"><value>Buru</value></data>
+  <data name="Hunt_Start" xml:space="preserve"><value>Buru sinyal ini</value></data>
+  <data name="Hunt_Empty" xml:space="preserve"><value>Pilih sinyal di halaman Radar atau Sinyal (klik dua kali), lalu mulai memburu.</value></data>
+  <data name="Hunt_Lost" xml:space="preserve"><value>Sinyal sedang hilang. Terus bergerak: sinyal akan diikuti lagi begitu muncul kembali.</value></data>
+  <data name="Heat_VeryClose" xml:space="preserve"><value>Sangat dekat</value></data>
+  <data name="Heat_Hot" xml:space="preserve"><value>Panas</value></data>
+  <data name="Heat_Warm" xml:space="preserve"><value>Hangat</value></data>
+  <data name="Heat_Cold" xml:space="preserve"><value>Dingin</value></data>
+  <data name="Heat_VeryFar" xml:space="preserve"><value>Sangat jauh</value></data>
+  <data name="Hunt_Collecting" xml:space="preserve"><value>Mengumpulkan data…</value></data>
+  <data name="Unit_DbPerSecond" xml:space="preserve"><value>dB/dtk</value></data>
+  <data name="Hunt_Peak" xml:space="preserve"><value>Sinyal terkuat</value></data>
+  <data name="Hunt_PeakValue" xml:space="preserve"><value>{0} dBm · {1} dtk lalu</value></data>
+  <data name="Hunt_ModelLabel" xml:space="preserve"><value>Model</value></data>
+  <data name="Hunt_Model" xml:space="preserve"><value>P1m {0} dBm · n {1:0.0}</value></data>
+  <data name="Hunt_ModelCalibrated" xml:space="preserve"><value>P1m {0} dBm (kalibrasi) · n {1:0.0}</value></data>
+  <data name="Hunt_RateConnected" xml:space="preserve"><value>Tersambung · update ±0,4 dtk</value></data>
+  <data name="Hunt_RateScan" xml:space="preserve"><value>Update tiap pindai (±4 dtk)</value></data>
+  <data name="Hunt_RateBle" xml:space="preserve"><value>Bluetooth · update tiap ±{0} dtk</value></data>
+  <data name="Hunt_SoundOn" xml:space="preserve"><value>Bunyi: nyala</value></data>
+  <data name="Hunt_SoundOff" xml:space="preserve"><value>Bunyi: mati</value></data>
+  <data name="Hunt_Calibrate" xml:space="preserve"><value>Kalibrasi 1 m</value></data>
+  <data name="Hunt_CalibrateTip" xml:space="preserve"><value>Berdiri ±1 m dari perangkat, tunggu angka stabil, lalu klik.</value></data>
+  <data name="Hunt_CalibrateReset" xml:space="preserve"><value>Reset kalibrasi</value></data>
+  <data name="Hunt_CalibrateTitle" xml:space="preserve"><value>Kalibrasi 1 m</value></data>
+  <data name="Hunt_CalibrateConfirm" xml:space="preserve"><value>Simpan sinyal saat ini ({1} dBm) sebagai acuan 1 meter untuk "{0}"?
+
+Pastikan Anda ±1 m dari perangkat dan angka sudah stabil.</value></data>
+  <data name="Hunt_CalibrateSave" xml:space="preserve"><value>Simpan</value></data>
+  <data name="Hunt_ResetPeak" xml:space="preserve"><value>Reset puncak</value></data>
+  <data name="Hunt_ScanNow" xml:space="preserve"><value>Pindai sekarang</value></data>
+  <data name="Hunt_Far" xml:space="preserve"><value>jauh</value></data>
+  <data name="Hunt_Near" xml:space="preserve"><value>dekat</value></data>
+  <data name="Hunt_ChartCaption" xml:space="preserve"><value>90 dtk terakhir</value></data>
+  <data name="Hunt_Tip1" xml:space="preserve"><value>Jalan pelan, berhenti 3–5 detik di tiap titik. Ikuti arah yang membuat sinyal naik (Mendekat).</value></data>
+  <data name="Hunt_Tip2" xml:space="preserve"><value>Tubuh Anda menghalangi sinyal: putar badan perlahan 360°. Arah dengan sinyal terkuat biasanya arah perangkat.</value></data>
+  <data name="Hunt_TipConnect" xml:space="preserve"><value>Untuk update tercepat (±0,4 dtk), sambungkan laptop ke jaringan dari AP yang diburu.</value></data>
+  <data name="Hunt_TipBle" xml:space="preserve"><value>Kebanyakan perangkat Bluetooth diperbarui lebih cepat daripada WiFi, sering beberapa kali per detik. HP bisa lebih jarang menyiarkan sinyal saat layar mati, dan memakai alamat acak yang berganti tiap beberapa menit.</value></data>
+  <data name="Settings_Sound" xml:space="preserve"><value>Bunyi detektor</value></data>
+  <data name="Settings_SoundDesc" xml:space="preserve"><value>Bunyi yang dipakai di mode Buru. Gunakan file WAV atau MP3 Anda sendiri (maksimal 3 detik, 5 MB).</value></data>
+  <data name="Sound_Current" xml:space="preserve"><value>Bunyi saat ini</value></data>
+  <data name="Sound_Default" xml:space="preserve"><value>Bawaan (nada sintesis)</value></data>
+  <data name="Sound_Choose" xml:space="preserve"><value>Pilih file…</value></data>
+  <data name="Sound_Test" xml:space="preserve"><value>Tes</value></data>
+  <data name="Sound_Reset" xml:space="preserve"><value>Kembalikan ke bawaan</value></data>
+  <data name="Sound_FileFilter" xml:space="preserve"><value>File suara</value></data>
+  <data name="Sound_CustomNote" xml:space="preserve"><value>Bunyi tetap makin cepat saat makin dekat; nada bunyi kustom tidak berubah.</value></data>
+  <data name="Sound_ErrorUnreadable" xml:space="preserve"><value>File ini tidak bisa diputar. Pilih file WAV atau MP3.</value></data>
+  <data name="Sound_ErrorTooLarge" xml:space="preserve"><value>Ukuran file ini lebih dari {0} MB.</value></data>
+  <data name="Sound_ErrorTooLong" xml:space="preserve"><value>Durasi bunyi ini {0:0.0} dtk. Pilih bunyi dengan durasi maksimal {1:0} dtk.</value></data>
+</root>
